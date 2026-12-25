@@ -1,24 +1,23 @@
 #ff
 name = "orange-meets"
 # https://developers.cloudflare.com/workers/platform/compatibility-dates
-compatibility_date = "2022-04-05"
+compatibility_date = "2024-10-07"
 account_id = "c6452865d04ed5bd485084005c60cb02"
 main = "./build/index.js"
+compatibility_flags = ["nodejs_compat"]
 
 [site]
   bucket = "./public"
 
-[[rules]]
-  type = "ESModule"
-  globs = ["**/*.js"]
-
 [vars]
 CALLS_APP_ID = "c8e34abf689228ea9763d1af490c9c97"
 
-[durable_objects]
- bindings = [
-  { name = "rooms", class_name = "ChatRoom" }
-]
+# Optional vars
+# OPENAI_MODEL_ENDPOINT = ""
+
+[[durable_objects.bindings]]
+name = "rooms"
+class_name = "ChatRoom"
 
 # Indicate that you want the ChatRoom class to be callable as Durable Objects.
 [[migrations]]
@@ -28,3 +27,6 @@ new_classes = ["ChatRoom"]
 # The necessary secrets are:
 # - CALLS_APP_SECRET
 # To add secret, run `echo <VALUE> | wrangler secret put <NAME>`
+
+# Optional secrets:
+# OPENAI_API_TOKEN = ""
