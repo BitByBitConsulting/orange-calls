@@ -87,6 +87,7 @@
 		"prettier-plugin-organize-imports": "^4.0.0",
 		"tailwindcss": "^3.4.9",
 		"typescript": "^5.5.4",
+		"util": "npm:@unabandoned/util@^0.12.14",
 		"vitest": "1.5.0",
 		"wrangler": "^3.78.12"
 	},
@@ -95,7 +96,15 @@
 			"typescript": "$typescript"
 		},
 		"pretty-format": "29.7.0",
-		"esbuild": "^0.23.0"
+		"esbuild": "^0.23.0",
+		"browserify-zlib": "npm:@unabandoned/browserify-zlib@^2.0.5",
+		"buffer": "npm:@unabandoned/buffer@^6.0.9",
+		"color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+		"readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
+		"send": "npm:@unabandoned/send@^2.1.0",
+		"serve-static": "npm:@unabandoned/serve-static@^4.0.0",
+		"string_decoder": "npm:@unabandoned/string_decoder@^1.4.4",
+		"util": "npm:@unabandoned/util@^0.12.14"
 	},
 	"engines": {
 		"node": ">=16.13"
