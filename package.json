@@ -43,8 +43,8 @@
 		"@radix-ui/react-tooltip": "^1.1.2",
 		"@radix-ui/react-visually-hidden": "^1.1.0",
 		"@reactivex/rxjs": "^6.6.7",
-		"@remix-run/cloudflare": "2.11.1",
-		"@remix-run/react": "2.11.1",
+		"@remix-run/cloudflare": "2.17.5",
+		"@remix-run/react": "2.17.5",
 		"@tensorflow-models/body-segmentation": "^1.0.2",
 		"@tensorflow/tfjs-backend-webgl": "^4.15.0",
 		"@tensorflow/tfjs-core": "^4.15.0",
@@ -68,12 +68,12 @@
 		"zod": "^3.23.8"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "^0.4.19",
+		"@cloudflare/vitest-pool-workers": "^0.23.0",
 		"@cloudflare/workers-types": "^4.20240806.0",
 		"@peculiar/webcrypto": "^1.5.0",
 		"@playwright/test": "^1.46.1",
-		"@remix-run/dev": "2.11.1",
-		"@remix-run/eslint-config": "2.11.1",
+		"@remix-run/dev": "2.17.5",
+		"@remix-run/eslint-config": "2.17.5",
 		"@types/react": "^18.3.3",
 		"@types/react-dom": "^18.3.0",
 		"better-sqlite3": "^11.3.0",
@@ -88,23 +88,30 @@
 		"tailwindcss": "^3.4.9",
 		"typescript": "^5.5.4",
 		"util": "npm:@unabandoned/util@^0.12.14",
-		"vitest": "1.5.0",
+		"vitest": "^4.1.12",
 		"wrangler": "^3.78.12"
 	},
 	"overrides": {
+		"browserify-zlib": "npm:@unabandoned/browserify-zlib@^2.0.5",
+		"buffer": "npm:@unabandoned/buffer@^6.0.9",
+		"color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+		"esbuild": "^0.25.0",
 		"msw": {
 			"typescript": "$typescript"
 		},
 		"pretty-format": "29.7.0",
-		"esbuild": "^0.23.0",
-		"browserify-zlib": "npm:@unabandoned/browserify-zlib@^2.0.5",
-		"buffer": "npm:@unabandoned/buffer@^6.0.9",
-		"color-convert": "npm:@unabandoned/color-convert@^3.3.0",
 		"readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
 		"send": "npm:@unabandoned/send@^2.1.0",
 		"serve-static": "npm:@unabandoned/serve-static@^4.0.0",
 		"string_decoder": "npm:@unabandoned/string_decoder@^1.4.4",
-		"util": "npm:@unabandoned/util@^0.12.14"
+		"tar": "^7.5.24",
+		"util": "npm:@unabandoned/util@^0.12.14",
+		"vite": "^6.4.6",
+		"color": "npm:@unabandoned/color@^5.2.0",
+		"color-string": "npm:@unabandoned/color-string@^2.3.0",
+		"debug": "npm:@unabandoned/debug@^5.0.0",
+		"http-errors": "npm:@unabandoned/http-errors@^3.0.0",
+		"mime-types": "npm:@unabandoned/mime-types@^4.0.0"
 	},
 	"engines": {
 		"node": ">=16.13"
