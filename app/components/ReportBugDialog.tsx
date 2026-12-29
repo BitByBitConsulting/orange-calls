@@ -1,5 +1,5 @@
-import { useFetcher, useParams } from '@remix-run/react'
 import type { FC } from 'react'
+import { useFetcher, useParams } from 'react-router'
 import useCopyToClipboard from '~/hooks/useCopyToClipboard'
 import { useRoomContext } from '~/hooks/useRoomContext'
 import type { BugReportInfo } from '~/routes/api.bugReport'
@@ -80,7 +80,7 @@ const ReportBugForm: FC<{}> = () => {
 			</details>
 
 			<Form method="post" action="/api/bugReport">
-				<div className="space-y-4">
+				<div className="*:not-first:mt-4">
 					<Label className="font-bold">Description</Label>
 					<TextArea name="description" rows={8}></TextArea>
 				</div>

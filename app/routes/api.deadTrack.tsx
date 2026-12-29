@@ -1,5 +1,5 @@
-import type { ActionFunctionArgs } from '@remix-run/cloudflare'
-import { json } from '@remix-run/cloudflare'
+import type { ActionFunctionArgs } from 'react-router'
+import { appContext } from '~/context'
 import type { ChatCard } from '~/types/GoogleChatApi'
 import { RELEASE } from '~/utils/constants'
 import { dashboardLogsLink } from '~/utils/dashboardLogsLink'
@@ -14,7 +14,8 @@ export type DeadTrackInfo = {
 }
 
 export const action = async ({ request, context }: ActionFunctionArgs) => {
-	if (!context.env.FEEDBACK_URL || !context.env.FEEDBACK_QUEUE) {
+	const { env } = context.get(appContext)
+	if (!env.FEEDBACK_URL || !env.FEEDBACK_QUEUE) {
 		throw new Response('not found', { status: 404 })
 	}
 	const info: DeadTrackInfo = await request.json()
@@ -31,8 +32,8 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 
 	let dashboardLink = ''
 
-	if (meetingId && context.env.DASHBOARD_WORKER_URL) {
-		dashboardLink = dashboardLogsLink(context.env.DASHBOARD_WORKER_URL, [
+	if (meetingId && env.DASHBOARD_WORKER_URL) {
+		dashboardLink = dashboardLogsLink(env.DASHBOARD_WORKER_URL, [
 			{
 				id: '2',
 				key: 'meetingId',
@@ -56,8 +57,7 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 		})
 
 		dashboardLink =
-			context.env.DASHBOARD_WORKER_URL +
-			`/observability/logs?${dashboardLogsParams}`
+			env.DASHBOARD_WORKER_URL + `/observability/logs?${dashboardLogsParams}`
 	}
 
 	const chatCard: ChatCard = {
@@ -142,9 +142,9 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 		],
 	}
 
-	await context.env.FEEDBACK_QUEUE.send(chatCard)
+	await env.FEEDBACK_QUEUE.send(chatCard)
 
-	return json({
+	return Response.json({
 		status: 'ok',
 	})
 }

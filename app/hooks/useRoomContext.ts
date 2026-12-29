@@ -1,6 +1,6 @@
-import { useOutletContext } from '@remix-run/react'
 import type { PartyTracks } from 'partytracks/client'
 import type { Dispatch, SetStateAction } from 'react'
+import { useOutletContext } from 'react-router'
 import type { E2eeStatus } from '~/hooks/useE2eeStatus'
 import type { UserMedia } from '~/hooks/useUserMedia'
 import type useRoom from './useRoom'

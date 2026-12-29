@@ -1,5 +1,5 @@
-import { useSearchParams } from '@remix-run/react'
 import { useState, type ReactNode } from 'react'
+import { useSearchParams } from 'react-router'
 import { useRoomContext } from '~/hooks/useRoomContext'
 import type { ClientMessage } from '~/types/Messages'
 import { Button } from './Button'

@@ -1,36 +1,34 @@
-import type { EntryContext } from '@remix-run/cloudflare'
-import { RemixServer } from '@remix-run/react'
-import { renderToString } from 'react-dom/server'
-import { RELEASE, SENTRY_DSN } from './utils/constants'
+import { isbot } from 'isbot'
+import { renderToReadableStream } from 'react-dom/server'
+import type { EntryContext } from 'react-router'
+import { ServerRouter } from 'react-router'
 
-export default function handleRequest(
+export default async function handleRequest(
 	request: Request,
 	responseStatusCode: number,
 	responseHeaders: Headers,
-	remixContext: EntryContext
+	routerContext: EntryContext
 ) {
+	responseHeaders.set('Content-Type', 'text/html; charset=utf-8')
 	try {
-		let markup = renderToString(
-			<RemixServer context={remixContext} url={request.url} />
-		).replace(
-			'__CLIENT_ENV__',
-			`
-			<script>
-				window.ENV = ${JSON.stringify({
-					RELEASE: RELEASE ?? 'dev',
-					SENTRY_DSN: SENTRY_DSN,
-				})}
-			</script>
-		`
+		const body = await renderToReadableStream(
+			<ServerRouter context={routerContext} url={request.url} />,
+			{
+				signal: request.signal,
+				onError(error) {
+					console.error(error)
+					responseStatusCode = 500
+				},
+			}
 		)
-		responseHeaders.set('Content-Type', 'text/html; charset=utf-8')
-		return new Response('<!DOCTYPE html>' + markup, {
+		// Crawlers get the finished page instead of a stream
+		if (isbot(request.headers.get('user-agent'))) await body.allReady
+		return new Response(body, {
 			status: responseStatusCode,
 			headers: responseHeaders,
 		})
 	} catch (error) {
 		console.error(error)
-		responseHeaders.set('Content-Type', 'text/html; charset=utf-8')
 		return new Response(
 			'<!DOCTYPE html>' +
 				`<body>

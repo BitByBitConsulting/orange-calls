@@ -1,4 +1,3 @@
-/* eslint-disable no-loop-func */
 import { expect, test } from 'vitest'
 import { BulkRequestDispatcher, FIFOScheduler } from './Peer.utils'
 

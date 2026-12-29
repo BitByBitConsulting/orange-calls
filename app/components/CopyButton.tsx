@@ -1,7 +1,7 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import {
 	type ComponentProps,
-	type ElementRef,
+	type ComponentRef,
 	forwardRef,
 	type ReactNode,
 	useState,
@@ -15,7 +15,7 @@ interface CopyButtonProps extends ComponentProps<'button'> {
 	copiedMessage?: ReactNode
 }
 
-export const CopyButton = forwardRef<ElementRef<'button'>, CopyButtonProps>(
+export const CopyButton = forwardRef<ComponentRef<'button'>, CopyButtonProps>(
 	(
 		{
 			children = <VisuallyHidden>Copy</VisuallyHidden>,

@@ -1,6 +1,6 @@
 import { createGrid } from 'good-grid'
 import { useGridDimensions } from 'good-grid/react'
-import { useId, useRef } from 'react'
+import { useId, useRef, type RefObject } from 'react'
 import { Flipper } from 'react-flip-toolkit'
 import type { User } from '~/types/Messages'
 import { Participant } from './Participant'
@@ -18,7 +18,7 @@ export function ParticipantLayout({
 
 	// hook that listens to resize of the element
 	// and returns it's dimensions
-	const dimensions = useGridDimensions($el)
+	const dimensions = useGridDimensions($el as RefObject<HTMLElement>)
 
 	const { width, height, getPosition } = createGrid({
 		dimensions,
@@ -36,7 +36,7 @@ export function ParticipantLayout({
 	return (
 		<Flipper flipKey={id + users.length}>
 			<div
-				className="absolute inset-[--gap] h-[--height] w-[--width] isolate flex flex-wrap justify-around"
+				className="absolute inset-(--gap) h-(--height) w-(--width) isolate flex flex-wrap justify-around"
 				ref={$el}
 				style={
 					{

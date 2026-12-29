@@ -76,3 +76,9 @@ echo REPLACE_WITH_YOUR_SECRET | wrangler secret put CALLS_APP_SECRET
 ```sh
 npm run deploy
 ```
+
+To deploy with another configuration, name it in `WRANGLER_CONFIG`. The build is made for one configuration, so passing `-c` to `wrangler deploy` does not work:
+
+```sh
+WRANGLER_CONFIG=wrangler.staging.toml npm run deploy
+```

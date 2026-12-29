@@ -3,11 +3,8 @@ name = "orange-meets"
 # https://developers.cloudflare.com/workers/platform/compatibility-dates
 compatibility_date = "2024-10-07"
 account_id = "c6452865d04ed5bd485084005c60cb02"
-main = "./build/index.js"
+main = "./server.ts"
 compatibility_flags = ["nodejs_compat"]
-
-[site]
-  bucket = "./public"
 
 [vars]
 CALLS_APP_ID = "c8e34abf689228ea9763d1af490c9c97"

@@ -1,8 +1,8 @@
-import { type ActionFunctionArgs } from '@remix-run/cloudflare'
-import { Form, useSearchParams } from '@remix-run/react'
+import { Form, useSearchParams, type ActionFunctionArgs } from 'react-router'
 import { AnalyticsSimpleCallFeedback, getDb } from 'schema'
 import invariant from 'tiny-invariant'
 import { Button } from '~/components/Button'
+import { appContext } from '~/context'
 import { RELEASE } from '~/utils/constants'
 
 const redirectToHome = new Response(null, {
@@ -13,7 +13,7 @@ const redirectToHome = new Response(null, {
 })
 
 export const action = async ({ request, context }: ActionFunctionArgs) => {
-	const db = getDb(context)
+	const db = getDb(context.get(appContext))
 	if (!db) return redirectToHome
 
 	const formData = await request.formData()

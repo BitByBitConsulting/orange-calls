@@ -1,6 +1,6 @@
-import type { ActionFunctionArgs } from '@remix-run/cloudflare'
-import { json } from '@remix-run/cloudflare'
+import type { ActionFunctionArgs } from 'react-router'
 import invariant from 'tiny-invariant'
+import { appContext } from '~/context'
 import type { RoomHistory } from '~/hooks/useRoomHistory'
 import type { ChatCard } from '~/types/GoogleChatApi'
 import type { User } from '~/types/Messages'
@@ -14,11 +14,8 @@ export type BugReportInfo = {
 }
 
 export const action = async ({ request, context }: ActionFunctionArgs) => {
-	if (
-		!context.env.FEEDBACK_URL ||
-		!context.env.FEEDBACK_STORAGE ||
-		!context.env.FEEDBACK_QUEUE
-	) {
+	const { env } = context.get(appContext)
+	if (!env.FEEDBACK_URL || !env.FEEDBACK_STORAGE || !env.FEEDBACK_QUEUE) {
 		throw new Response('not found', { status: 404 })
 	}
 	const requestUrl = new URL(request.url)
@@ -33,8 +30,8 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 	invariant(url)
 
 	const debugInfoId = crypto.randomUUID()
-	if (context.env.FEEDBACK_STORAGE) {
-		await context.env.FEEDBACK_STORAGE.put(
+	if (env.FEEDBACK_STORAGE) {
+		await env.FEEDBACK_STORAGE.put(
 			debugInfoId,
 			JSON.stringify(roomHistory, null, 2)
 		)
@@ -126,9 +123,9 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 		],
 	}
 
-	await context.env.FEEDBACK_QUEUE.send(chatCard)
+	await env.FEEDBACK_QUEUE.send(chatCard)
 
-	return json({
+	return Response.json({
 		status: 'ok',
 	})
 }

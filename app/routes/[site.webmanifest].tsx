@@ -1,7 +1,5 @@
-import { json } from 'react-router'
-
 export const loader = async () => {
-	return json({
+	return Response.json({
 		name: 'Orange Meets',
 		short_name: 'Orange Meets',
 		icons: [

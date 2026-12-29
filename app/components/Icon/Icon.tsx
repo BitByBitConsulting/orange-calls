@@ -29,7 +29,7 @@ import {
 	WifiIcon,
 	XCircleIcon,
 } from '@heroicons/react/20/solid'
-import type { FC } from 'react'
+import type { FC, JSX } from 'react'
 import { cn } from '~/utils/style'
 import { MicrophoneSlashIcon } from './custom/MicrophoneSlashIcon'
 

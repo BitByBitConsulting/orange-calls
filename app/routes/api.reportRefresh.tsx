@@ -1,10 +1,11 @@
-import type { ActionFunctionArgs } from '@remix-run/cloudflare'
+import type { ActionFunctionArgs } from 'react-router'
 import { AnalyticsRefreshes, getDb } from 'schema'
+import { appContext } from '~/context'
 import { RELEASE } from '~/utils/constants'
 import { mode } from '~/utils/mode'
 
 export const action = async ({ context }: ActionFunctionArgs) => {
-	const db = getDb(context)
+	const db = getDb(context.get(appContext))
 	if (db === null || mode === 'development')
 		return new Response(null, { status: 200 })
 

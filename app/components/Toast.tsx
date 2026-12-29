@@ -12,7 +12,7 @@ import { nanoid } from 'nanoid'
 
 export const Root = style(
 	Toast.Root,
-	'bg-white rounded dark:bg-zinc-500 shadow p-3 text-zinc-800 dark:text-zinc-50'
+	'bg-white rounded-sm dark:bg-zinc-500 shadow-sm p-3 text-zinc-800 dark:text-zinc-50'
 )
 
 interface Notification {
@@ -74,7 +74,7 @@ export default {
 	...Toast,
 	Viewport: style(
 		Toast.Viewport,
-		'absolute bottom-0 right-0 flex flex-col items-end p-7 gap-4 max-w-100vw m-0 outline-none'
+		'absolute bottom-0 right-0 flex flex-col items-end p-7 gap-4 max-w-100vw m-0 outline-hidden'
 	),
 	Root,
 	Action: style(Toast.Action, 'ml-auto'),

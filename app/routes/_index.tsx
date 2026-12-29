@@ -1,22 +1,23 @@
-import type { ActionFunction, LoaderFunctionArgs } from '@remix-run/cloudflare'
-import { json, redirect } from '@remix-run/cloudflare'
-import { Form, useLoaderData, useNavigate } from '@remix-run/react'
 import { nanoid } from 'nanoid'
+import type { ActionFunction, LoaderFunctionArgs } from 'react-router'
+import { Form, redirect, useLoaderData, useNavigate } from 'react-router'
 import invariant from 'tiny-invariant'
 import { Button, ButtonLink } from '~/components/Button'
 import { Disclaimer } from '~/components/Disclaimer'
 import { Input } from '~/components/Input'
 import { Label } from '~/components/Label'
+import { appContext } from '~/context'
 import { useUserMetadata } from '~/hooks/useUserMetadata'
 import { ACCESS_AUTHENTICATED_USER_EMAIL_HEADER } from '~/utils/constants'
 import getUsername from '~/utils/getUsername.server'
 
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
-	const directoryUrl = context.USER_DIRECTORY_URL
+	const { env } = context.get(appContext)
+	const directoryUrl = env.USER_DIRECTORY_URL
 	const username = await getUsername(request)
 	invariant(username)
 	const usedAccess = request.headers.has(ACCESS_AUTHENTICATED_USER_EMAIL_HEADER)
-	return json({ username, usedAccess, directoryUrl })
+	return { username, usedAccess, directoryUrl }
 }
 
 export const action: ActionFunction = async ({ request }) => {
@@ -75,7 +76,7 @@ export default function Index() {
 						className="grid items-end gap-4 grid-cols-[1fr_auto] w-full pt-4"
 						method="post"
 					>
-						<div className="space-y-2">
+						<div className="*:not-first:mt-2">
 							<Label htmlFor="room">Room name</Label>
 							<Input name="room" id="room" required />
 						</div>

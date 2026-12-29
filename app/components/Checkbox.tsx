@@ -18,7 +18,7 @@ export const Checkbox: FC<RadixCheckbox.CheckboxProps> = ({
 			'flex',
 			'items-center',
 			'justify-center',
-			'shadow',
+			'shadow-sm',
 			'hover:bg-orange-200',
 			'dark:hover:bg-orange-900',
 			'focus:shadow',
