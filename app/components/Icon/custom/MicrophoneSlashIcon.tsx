@@ -1,4 +1,4 @@
-import type { FC } from 'react'
+import type { FC, JSX } from 'react'
 
 export const MicrophoneSlashIcon: FC<JSX.IntrinsicElements['svg']> = (
 	props

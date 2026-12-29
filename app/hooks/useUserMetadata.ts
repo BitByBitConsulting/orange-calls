@@ -1,5 +1,5 @@
-import { useOutletContext } from '@remix-run/react'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
+import { useOutletContext } from 'react-router'
 
 interface UserMetadata {
 	displayName: string

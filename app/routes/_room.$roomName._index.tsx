@@ -1,8 +1,7 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
-import type { LoaderFunctionArgs } from '@remix-run/cloudflare'
-import { json } from '@remix-run/cloudflare'
-import { useNavigate, useParams, useSearchParams } from '@remix-run/react'
 import { useObservableAsValue } from 'partytracks/react'
+import type { LoaderFunctionArgs } from 'react-router'
+import { useNavigate, useParams, useSearchParams } from 'react-router'
 import invariant from 'tiny-invariant'
 import { AudioIndicator } from '~/components/AudioIndicator'
 import { Button } from '~/components/Button'
@@ -11,6 +10,7 @@ import { CopyButton } from '~/components/CopyButton'
 import { Disclaimer } from '~/components/Disclaimer'
 import { Icon } from '~/components/Icon/Icon'
 import { MicButton } from '~/components/MicButton'
+import { appContext } from '~/context'
 
 import { SelfView } from '~/components/SelfView'
 import { SettingsButton } from '~/components/SettingsDialog'
@@ -21,9 +21,10 @@ import { useRoomUrl } from '~/hooks/useRoomUrl'
 import getUsername from '~/utils/getUsername.server'
 
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
+	const { env } = context.get(appContext)
 	const username = await getUsername(request)
 	invariant(username)
-	return json({ username, callsAppId: context.env.CALLS_APP_ID })
+	return { username, callsAppId: env.CALLS_APP_ID }
 }
 
 let refreshCheckDone = false

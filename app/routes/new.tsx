@@ -1,5 +1,5 @@
-import { redirect, type LoaderFunctionArgs } from '@remix-run/cloudflare'
 import { nanoid } from 'nanoid'
+import { redirect, type LoaderFunctionArgs } from 'react-router'
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
 	const params = new URL(request.url).searchParams

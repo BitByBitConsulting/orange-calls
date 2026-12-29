@@ -1,7 +1,7 @@
-import { forwardRef, type ComponentProps, type ElementRef } from 'react'
+import { forwardRef, type ComponentProps, type ComponentRef } from 'react'
 import { cn } from '~/utils/style'
 
-export const Spinner = forwardRef<ElementRef<'svg'>, ComponentProps<'svg'>>(
+export const Spinner = forwardRef<ComponentRef<'svg'>, ComponentProps<'svg'>>(
 	({ className, ...rest }, ref) => {
 		return (
 			<svg

@@ -1,6 +1,6 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
-import { useNavigate } from '@remix-run/react'
 import type { FC } from 'react'
+import { useNavigate } from 'react-router'
 import { Button } from './Button'
 import { Icon } from './Icon/Icon'
 import { Tooltip } from './Tooltip'

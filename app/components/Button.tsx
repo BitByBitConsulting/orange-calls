@@ -1,6 +1,7 @@
-import type { LinkProps } from '@remix-run/react'
-import { Link } from '@remix-run/react'
+import type { JSX } from 'react'
 import { forwardRef } from 'react'
+import type { LinkProps } from 'react-router'
+import { Link } from 'react-router'
 import { cn } from '~/utils/style'
 
 const displayTypeMap = {
@@ -35,7 +36,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		<button
 			className={cn(
 				'border-4',
-				'rounded',
+				'rounded-sm',
 				'uppercase',
 				'font-bold',
 				'tracking-widest',
@@ -60,12 +61,11 @@ export const ButtonLink = forwardRef<
 		displayType?: keyof typeof displayTypeMap
 	}
 >(({ className, displayType = 'primary', ...rest }, ref) => (
-	// eslint-disable-next-line jsx-a11y/anchor-has-content
 	<Link
 		className={cn(
 			'inline-block',
 			'border-4',
-			'rounded',
+			'rounded-sm',
 			'uppercase',
 			'font-bold',
 			'tracking-widest',

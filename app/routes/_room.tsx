@@ -1,14 +1,14 @@
-import type { LoaderFunctionArgs } from '@remix-run/cloudflare'
-import { json } from '@remix-run/cloudflare'
-import { Outlet, useLoaderData, useParams } from '@remix-run/react'
 import { useObservableAsValue, useValueAsObservable } from 'partytracks/react'
 import { useMemo, useState } from 'react'
+import type { LoaderFunctionArgs } from 'react-router'
+import { Outlet, useLoaderData, useParams } from 'react-router'
 import { of } from 'rxjs'
 import invariant from 'tiny-invariant'
 import { EnsureOnline } from '~/components/EnsureOnline'
 import { EnsurePermissions } from '~/components/EnsurePermissions'
 import { Icon } from '~/components/Icon/Icon'
 import { Spinner } from '~/components/Spinner'
+import { appContext } from '~/context'
 
 import { useE2eeStatus } from '~/hooks/useE2eeStatus'
 import { usePeerConnection } from '~/hooks/usePeerConnection'
@@ -49,38 +49,35 @@ function trackObjectToString(trackObject?: TrackObject) {
 }
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {
+	const { env } = context.get(appContext)
 	const {
-		env: {
-			TRACE_LINK,
-			API_EXTRA_PARAMS,
-			MAX_WEBCAM_FRAMERATE,
-			MAX_WEBCAM_BITRATE,
-			MAX_WEBCAM_QUALITY_LEVEL,
-			MAX_API_HISTORY,
-			EXPERIMENTAL_SIMULCAST_ENABLED,
-		},
-	} = context
+		TRACE_LINK,
+		API_EXTRA_PARAMS,
+		MAX_WEBCAM_FRAMERATE,
+		MAX_WEBCAM_BITRATE,
+		MAX_WEBCAM_QUALITY_LEVEL,
+		MAX_API_HISTORY,
+		EXPERIMENTAL_SIMULCAST_ENABLED,
+	} = env
 
-	return json({
-		userDirectoryUrl: context.env.USER_DIRECTORY_URL,
+	return {
+		userDirectoryUrl: env.USER_DIRECTORY_URL,
 		traceLink: TRACE_LINK,
 		apiExtraParams: API_EXTRA_PARAMS,
-		iceServers: await getIceServers(context.env),
+		iceServers: await getIceServers(env),
 		feedbackEnabled: Boolean(
-			context.env.FEEDBACK_URL &&
-				context.env.FEEDBACK_QUEUE &&
-				context.env.FEEDBACK_STORAGE
+			env.FEEDBACK_URL && env.FEEDBACK_QUEUE && env.FEEDBACK_STORAGE
 		),
 		maxWebcamFramerate: numberOrUndefined(MAX_WEBCAM_FRAMERATE),
 		maxWebcamBitrate: numberOrUndefined(MAX_WEBCAM_BITRATE),
 		maxWebcamQualityLevel: numberOrUndefined(MAX_WEBCAM_QUALITY_LEVEL),
 		maxApiHistory: numberOrUndefined(MAX_API_HISTORY),
 		simulcastEnabled: EXPERIMENTAL_SIMULCAST_ENABLED === 'true',
-		e2eeEnabled: context.env.E2EE_ENABLED === 'true',
+		e2eeEnabled: env.E2EE_ENABLED === 'true',
 		e2eeSafetyNumberLength: parseSafetyNumberLength(
-			context.env.E2EE_SAFETY_NUMBER_LENGTH
+			env.E2EE_SAFETY_NUMBER_LENGTH
 		),
-	})
+	}
 }
 
 export default function RoomWithPermissions() {

@@ -1,3 +1,4 @@
+import type { JSX } from 'react'
 import { forwardRef } from 'react'
 import { cn } from '~/utils/style'
 
@@ -8,7 +9,7 @@ export const Input = forwardRef<
 	<input
 		className={cn(
 			'w-full',
-			'rounded',
+			'rounded-sm',
 			'border-2',
 			'border-zinc-500',
 			'text-zinc-900',

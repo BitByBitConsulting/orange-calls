@@ -12,8 +12,7 @@ export function style<Props extends { className?: string }, T>(
 ) {
 	const StyledComponent = forwardRef<T, Props>((props, ref) => (
 		<Component
-			ref={ref}
-			{...props}
+			{...({ ref, ...props } as unknown as Props)}
 			className={cn(...styles, props.className)}
 		/>
 	))

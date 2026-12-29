@@ -20,7 +20,7 @@ export const AudioGlow: FC<AudioGlowProps> = ({
 		<span
 			className={cn(
 				type === 'text' ? 'orange-glow-text' : 'orange-glow-box',
-				'opacity-[--opacity] transition-opacity',
+				'opacity-(--opacity) transition-opacity',
 				className
 			)}
 			style={{ '--opacity': Math.min(1, audioLevel * 4) } as any}

@@ -26,7 +26,7 @@ export const Select = forwardRef<
 						ref={ref}
 						id={id}
 						className={cn(
-							'max-w-full inline-flex items-center justify-center px-8 text-sm leading-none h-8 gap-1 rounded',
+							'max-w-full inline-flex items-center justify-center px-8 text-sm leading-none h-8 gap-1 rounded-sm',
 							'bg-zinc-100 text-zinc-800',
 							'dark:bg-zinc-700 dark:text-zinc-100',
 							disabled && 'opacity-70',
@@ -42,7 +42,7 @@ export const Select = forwardRef<
 					</RadixSelect.Trigger>
 				</Tooltip>
 				<RadixSelect.Portal>
-					<RadixSelect.Content className="overflow-hidden bg-zinc-50 dark:bg-zinc-700 shadow-xl rounded">
+					<RadixSelect.Content className="overflow-hidden bg-zinc-50 dark:bg-zinc-700 shadow-xl rounded-sm">
 						<RadixSelect.ScrollUpButton className="SelectScrollButton flex items-center justify-center h-6 bg-white text-orange-400 cursor-default">
 							<Icon type="ChevronUpIcon" />
 						</RadixSelect.ScrollUpButton>

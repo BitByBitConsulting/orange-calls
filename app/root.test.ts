@@ -1,10 +1,23 @@
-import { Crypto } from '@peculiar/webcrypto'
-import { describe, expect, it, vi } from 'vitest'
+import { RouterContextProvider } from 'react-router'
+import { describe, expect, it } from 'vitest'
+import { appContext } from './context'
 import { loader } from './root'
 import { commitSession, getSession } from './session'
+import type { Env } from './types/Env'
 import { ACCESS_AUTHENTICATED_USER_EMAIL_HEADER } from './utils/constants'
 
-vi.stubGlobal('crypto', new Crypto())
+const context = new RouterContextProvider()
+context.set(appContext, { env: {} as Env, mode: 'test' })
+
+// Calls the root loader the way the router does
+const load = (request: Request) =>
+	loader({
+		request,
+		context,
+		params: {},
+		url: new URL(request.url),
+		pattern: '/',
+	})
 
 const CF_AppSession = 'oaiwjefoaijwefoij'
 
@@ -51,7 +64,7 @@ describe('root loader', () => {
 		})
 
 		try {
-			await loader({ request, context: { env: {} } as any, params: {} })
+			await load(request)
 		} catch (e) {
 			if (!(e instanceof Response)) throw e
 			var response = e
@@ -87,13 +100,9 @@ describe('root loader', () => {
 			},
 		})
 
-		const response = await loader({
-			request,
-			context: { env: {} } as any,
-			params: {},
-		})
+		const response = await load(request)
 
-		expect(response?.status).not.equals(302)
+		expect(response).toEqual({ userDirectoryUrl: undefined })
 	})
 
 	it('should return null if CF_Authorization Cookie will expire in 25 hours', async () => {
@@ -116,25 +125,17 @@ describe('root loader', () => {
 			},
 		})
 
-		const response = await loader({
-			request,
-			context: { env: {} } as any,
-			params: {},
-		})
+		const response = await load(request)
 
-		expect(response?.status).not.equals(302)
+		expect(response).toEqual({ userDirectoryUrl: undefined })
 	})
 
 	it('should redirect to /set-username if CF_Authorization Cookie is missing', async () => {
 		const request = new Request('https://orange.cloudflare.dev', {})
 		let redirect = null
 		try {
-			const response = await loader({
-				request,
-				context: { env: {} } as any,
-				params: {},
-			})
-			expect(response.status).not.equals(302)
+			const response = await load(request)
+			expect(response).toEqual({ userDirectoryUrl: undefined })
 		} catch (r) {
 			if (!(r instanceof Response)) throw r
 			redirect = r
@@ -154,12 +155,8 @@ describe('root loader', () => {
 		})
 		let redirect = null
 		try {
-			const response = await loader({
-				request,
-				context: { env: {} } as any,
-				params: {},
-			})
-			expect(response.status).not.equals(302)
+			const response = await load(request)
+			expect(response).toEqual({ userDirectoryUrl: undefined })
 		} catch (r) {
 			if (!(r instanceof Response)) throw r
 			redirect = r

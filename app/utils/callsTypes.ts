@@ -48,8 +48,5 @@ export type CloseTracksRequest = TracksRequest & {
 export interface EmptyResponse extends ErrorResponse {}
 
 export type CallsRequest =
-	| NewSessionRequest
-	| TracksRequest
-	| RenegotiateRequest
-	| CloseTracksRequest
+	NewSessionRequest | TracksRequest | RenegotiateRequest | CloseTracksRequest
 export type CallsResponse = EmptyResponse | TracksResponse

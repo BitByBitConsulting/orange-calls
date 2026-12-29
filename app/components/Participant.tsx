@@ -1,5 +1,6 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import { useObservableAsValue } from 'partytracks/react'
+import type { JSX } from 'react'
 import { forwardRef, useMemo, useRef } from 'react'
 import { Flipped } from 'react-flip-toolkit'
 import { combineLatest, fromEvent, map, of, switchMap } from 'rxjs'
@@ -143,7 +144,7 @@ export const Participant = forwardRef<
 				<div
 					className={cn(
 						'h-full mx-auto overflow-hidden text-white opacity-0 animate-fadeIn',
-						'relative max-w-[--participant-max-width] rounded-xl'
+						'relative max-w-(--participant-max-width) rounded-xl'
 					)}
 				>
 					{!isScreenShare && !user.tracks.videoEnabled && (
@@ -204,7 +205,7 @@ export const Participant = forwardRef<
 						</div>
 					)}
 					<HoverFade className="absolute inset-0 grid w-full h-full place-items-center">
-						<div className="flex gap-2 p-2 rounded bg-zinc-900/30">
+						<div className="flex gap-2 p-2 rounded-sm bg-zinc-900/30">
 							<Tooltip content={pinned ? 'Restore' : 'Maximize'}>
 								<Button
 									onClick={() =>

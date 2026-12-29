@@ -31,7 +31,7 @@ export function SafetyNumberToast(props: {
 					</Toast.Description>
 				)}
 			</div>
-			<Toast.Close className="flex items-center justify-center w-5 h-5 px-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-600">
+			<Toast.Close className="flex items-center justify-center w-5 h-5 px-1 rounded-sm hover:bg-zinc-200 dark:hover:bg-zinc-600">
 				<span aria-hidden>×</span>
 				<VisuallyHidden>Dismiss</VisuallyHidden>
 			</Toast.Close>

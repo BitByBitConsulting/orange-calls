@@ -1,13 +1,16 @@
-import type { LoaderFunctionArgs } from '@remix-run/cloudflare'
 import { routePartyTracksRequest } from 'partytracks/server'
+import type { LoaderFunctionArgs } from 'react-router'
+import { appContext } from '~/context'
 
-const proxy = async ({ request, context }: LoaderFunctionArgs) =>
-	routePartyTracksRequest({
-		appId: context.env.CALLS_APP_ID,
-		token: context.env.CALLS_APP_SECRET,
-		realtimeApiBaseUrl: context.env.CALLS_API_URL,
+const proxy = async ({ request, context }: LoaderFunctionArgs) => {
+	const { env } = context.get(appContext)
+	return routePartyTracksRequest({
+		appId: env.CALLS_APP_ID,
+		token: env.CALLS_APP_SECRET,
+		realtimeApiBaseUrl: env.CALLS_API_URL,
 		request,
 	})
+}
 
 export const loader = proxy
 export const action = proxy

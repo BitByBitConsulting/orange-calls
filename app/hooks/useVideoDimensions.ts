@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react'
 
-export function useVideoDimensions(ref: RefObject<HTMLVideoElement>) {
+export function useVideoDimensions(ref: RefObject<HTMLVideoElement | null>) {
 	const [videoHeight, setVideoHeight] = useState(ref.current?.videoHeight ?? 0)
 	const [videoWidth, setVideoWidth] = useState(ref.current?.videoHeight ?? 0)
 

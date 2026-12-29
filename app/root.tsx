@@ -1,25 +1,22 @@
-import {
-	json,
-	type LinksFunction,
-	type LoaderFunctionArgs,
-	type MetaFunction,
-} from '@remix-run/cloudflare'
+import { parseCookie } from 'cookie'
+import type { FC, ReactNode, RefObject } from 'react'
+import { useRef } from 'react'
 import {
 	Links,
-	LiveReload,
 	Meta,
 	Outlet,
 	Scripts,
 	ScrollRestoration,
 	useLoaderData,
-} from '@remix-run/react'
-import { parse } from 'cookie'
-import type { FC, ReactNode } from 'react'
-import { useRef } from 'react'
+	type LinksFunction,
+	type LoaderFunctionArgs,
+	type MetaFunction,
+} from 'react-router'
 import { useFullscreen, useToggle } from 'react-use'
+import { appContext } from '~/context'
 
-import { QueryClient, QueryClientProvider } from 'react-query'
-import tailwind from '~/styles/tailwind.css'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import tailwind from '~/styles/tailwind.css?url'
 import { elementNotContainedByClickTarget } from './utils/elementNotContainedByClickTarget'
 import getUsername from './utils/getUsername.server'
 import { safeRedirect } from './utils/safeReturnUrl'
@@ -32,6 +29,7 @@ function addOneDay(date: Date): Date {
 }
 
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
+	const { env } = context.get(appContext)
 	const url = new URL(request.url)
 	const username = await getUsername(request)
 	if (!username && url.pathname !== '/set-username') {
@@ -41,9 +39,9 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 		throw safeRedirect(redirectUrl.toString())
 	}
 
-	const defaultResponse = json({
-		userDirectoryUrl: context.env.USER_DIRECTORY_URL,
-	})
+	const defaultResponse = {
+		userDirectoryUrl: env.USER_DIRECTORY_URL,
+	}
 
 	// we only care about verifying token freshness if request was a user
 	// initiated document request.
@@ -52,7 +50,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 	if (secFetchUser !== '?1') return defaultResponse
 	const cookiesHeader = request.headers.get('Cookie')
 	if (!cookiesHeader) return defaultResponse
-	const { CF_Authorization } = parse(cookiesHeader)
+	const { CF_Authorization } = parseCookie(cookiesHeader)
 	if (!CF_Authorization) return defaultResponse
 
 	const [, payload] = CF_Authorization.split('.')
@@ -118,7 +116,7 @@ export const links: LinksFunction = () => [
 const Document: FC<{ children?: ReactNode }> = ({ children }) => {
 	const fullscreenRef = useRef<HTMLBodyElement>(null)
 	const [fullscreenEnabled, toggleFullscreen] = useToggle(false)
-	useFullscreen(fullscreenRef, fullscreenEnabled, {
+	useFullscreen(fullscreenRef as RefObject<Element>, fullscreenEnabled, {
 		onClose: () => toggleFullscreen(false),
 	})
 	return (
@@ -163,12 +161,7 @@ const Document: FC<{ children?: ReactNode }> = ({ children }) => {
 			>
 				{children}
 				<ScrollRestoration />
-				<div className="hidden" suppressHydrationWarning>
-					{/* Replaced in entry.server.ts */}
-					__CLIENT_ENV__
-				</div>
 				<Scripts />
-				<LiveReload />
 			</body>
 		</html>
 	)
